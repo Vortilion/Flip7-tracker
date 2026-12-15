@@ -1,0 +1,49 @@
+.risk-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  border: 1px solid #f2c7c7;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  color: #17233c;
+  box-shadow: 0 24px 80px #17233c40;
+}
+
+.risk-dialog::backdrop {
+  background: #17233c80;
+  backdrop-filter: blur(2px);
+}
+
+.risk-dialog-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff0f0;
+  color: #bf3535;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.risk-dialog-icon--safe {
+  background: #e8f7ed;
+  color: #24804a;
+}
+
+.risk-dialog h2 {
+  margin-top: 1rem;
+}
+
+.risk-dialog p {
+  margin: 0.65rem 0 1.25rem;
+  color: #536176;
+  line-height: 1.5;
+}
+
+.risk-dialog p strong {
+  color: #bf3535;
+  font-variant-numeric: tabular-nums;
+}
+
+.risk-dialog p .risk-dialog-value--safe {
+  color: #24804a;
+}

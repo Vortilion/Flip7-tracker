@@ -1,0 +1,43 @@
+<main class="app-shell">
+  <div class="page-container">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">7</div>
+        <div>
+          <p class="eyebrow">Classic Flip 7</p>
+          <h1>Deck tracker</h1>
+          <p class="page-subtitle">Track the deck. Make your next draw count.</p>
+        </div>
+      </div>
+
+      <div class="toolbar" aria-label="Game controls">
+        <button
+          type="button"
+          class="button button--secondary"
+          (click)="tracker.undo()"
+          [disabled]="tracker.history().length === 0"
+        >
+          <span aria-hidden="true">↶</span>
+          Undo
+        </button>
+        <button type="button" class="button button--secondary" (click)="tracker.resetAll()">
+          <span aria-hidden="true">⟳</span>
+          Reset
+        </button>
+      </div>
+    </header>
+
+    @if (tracker.persistenceError(); as persistenceError) {
+      <p class="storage-notice" role="status">{{ persistenceError }}</p>
+    }
+
+    <div class="dashboard-grid">
+      <deck-panel />
+
+      <aside class="assistant-column">
+        <hand-panel />
+        <insights-panel />
+      </aside>
+    </div>
+  </div>
+</main>

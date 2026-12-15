@@ -1,0 +1,88 @@
+<section class="panel deck-panel-content" aria-labelledby="deck-title">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">Remaining cards</p>
+      <h2 id="deck-title">Deck</h2>
+    </div>
+    <div class="deck-total">
+      <strong>{{ tracker.totalLeft() }}</strong>
+      <span>of {{ tracker.totalInitial }} left</span>
+    </div>
+  </div>
+
+  <div
+    class="progress-track"
+    role="progressbar"
+    aria-label="Cards remaining in deck"
+    aria-valuemin="0"
+    [attr.aria-valuemax]="tracker.totalInitial"
+    [attr.aria-valuenow]="tracker.totalLeft()"
+  >
+    <div class="progress-value" [style.width.%]="tracker.deckProgress()"></div>
+  </div>
+
+  <div class="deck-grid">
+    @for (card of catalog.handEligibleCards; track card) {
+      <article class="card-row" [class.card-row--empty]="tracker.deck()[card] === 0">
+        <div class="card-info">
+          <span class="card-badge">{{ card }}</span>
+          <span class="cards-left">{{ tracker.deck()[card] }} left</span>
+        </div>
+
+        <div class="card-actions">
+          <button
+            type="button"
+            class="button button--small button--secondary"
+            [disabled]="tracker.deck()[card] === 0"
+            [attr.aria-label]="'Mark ' + card + ' as played'"
+            (click)="tracker.playCard(card)"
+          >
+            <span class="button-icon" aria-hidden="true">▤</span>
+            <span class="action-button-label">Played</span>
+          </button>
+          <button
+            type="button"
+            class="button button--small button--primary"
+            [disabled]="tracker.deck()[card] === 0"
+            [attr.aria-label]="'Add ' + card + ' to hand'"
+            (click)="tracker.addToHand(card)"
+          >
+            <span class="button-icon" aria-hidden="true">＋</span>
+            <span class="action-button-label">To hand</span>
+          </button>
+        </div>
+      </article>
+    }
+
+    @for (card of catalog.specialCards; track card) {
+      <article class="card-row" [class.card-row--empty]="tracker.deck()[card] === 0">
+        <div class="card-info">
+          <span
+            class="card-badge special-card"
+            [class.special-card--bonus]="card.startsWith('+') || card === 'x2'"
+            [class.special-card--ice-blue]="card === 'freeze'"
+            [class.special-card--yellow]="card === 'flip three'"
+          >
+            {{ card }}
+          </span>
+          @if (!card.startsWith('+') && card !== 'x2') {
+            <span class="cards-left">{{ tracker.deck()[card] }} left</span>
+          }
+        </div>
+
+        <div class="card-actions">
+          <button
+            type="button"
+            class="button button--small button--secondary"
+            [disabled]="tracker.deck()[card] === 0"
+            [attr.aria-label]="'Mark ' + card + ' as played'"
+            (click)="tracker.playCard(card)"
+          >
+            <span class="button-icon" aria-hidden="true">▤</span>
+            <span class="action-button-label">Played</span>
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</section>

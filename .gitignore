@@ -1,5 +1,7 @@
 node_modules
 dist
+out-tsc
+.angular
 *.log
 .history
 .npmrc

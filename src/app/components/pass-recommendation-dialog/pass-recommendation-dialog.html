@@ -1,0 +1,28 @@
+<dialog
+  #riskDialog
+  class="risk-dialog"
+  aria-labelledby="risk-dialog-title"
+  aria-describedby="risk-dialog-description"
+  (close)="dismiss()"
+>
+  <div
+    class="risk-dialog-icon"
+    [class.risk-dialog-icon--safe]="!shouldWarn()"
+    aria-hidden="true"
+  >
+    {{ shouldWarn() ? '!' : '✓' }}
+  </div>
+  <h2 id="risk-dialog-title">{{ shouldWarn() ? 'Consider passing' : 'Risk is below threshold' }}</h2>
+  <p id="risk-dialog-description">
+    The chance that your next draw causes a bust is
+    <strong [class.risk-dialog-value--safe]="!shouldWarn()">
+      {{ dangerProbability() | number: '1.2-2' }}%
+    </strong>.
+    @if (shouldWarn()) {
+      Passing is recommended above 20%.
+    } @else {
+      This is at or below 20%, so drawing is recommended.
+    }
+  </p>
+  <button type="button" class="button button--primary" (click)="dismiss()">Got it</button>
+</dialog>

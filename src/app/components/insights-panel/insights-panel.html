@@ -1,0 +1,78 @@
+<section class="panel" aria-labelledby="chances-title">
+  <div class="panel-heading panel-heading--compact">
+    <div>
+      <p class="eyebrow">Decision assistant</p>
+      <h2 id="chances-title">Top draw chances</h2>
+    </div>
+  </div>
+  <p class="panel-description">Calculated from the current deck composition.</p>
+
+  @if (tracker.topCards().length === 0) {
+    <p class="empty-state">No numeric cards left in the deck.</p>
+  } @else {
+    <ol class="chance-list">
+      @for (stat of tracker.topCards(); track stat.card) {
+        <li>
+          <span>{{ stat.card }}</span>
+          <strong>{{ stat.prob | number: '1.2-2' }}%</strong>
+        </li>
+      }
+    </ol>
+  }
+
+  <div class="risk-summary">
+    <span>Chance to draw a second identical number</span>
+    <strong>{{ tracker.dangerProbability() | number: '1.2-2' }}%</strong>
+  </div>
+  <p
+    class="recommendation"
+    [class.recommendation--warn]="tracker.recommendation().level === 'warn'"
+  >
+    <span class="recommendation-dot" aria-hidden="true"></span>
+    {{ tracker.recommendation().text }}
+  </p>
+</section>
+
+<pass-recommendation-dialog
+  [dangerProbability]="tracker.dangerProbability()"
+  [shouldWarn]="tracker.recommendation().level === 'warn'"
+/>
+
+<section class="panel" aria-labelledby="all-cards-title">
+  <div class="panel-heading panel-heading--compact">
+    <div>
+      <p class="eyebrow">Deck overview</p>
+      <h2 id="all-cards-title">All cards</h2>
+    </div>
+    <button
+      type="button"
+      class="sort-toggle"
+      [attr.aria-pressed]="tracker.sortByProb()"
+      (click)="tracker.toggleSort()"
+    >
+      {{ tracker.sortByProb() ? 'By chance' : 'Default order' }}
+      <span aria-hidden="true">↕</span>
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Card</th>
+          <th scope="col">Left</th>
+          <th scope="col">Chance</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (stat of tracker.stats(); track stat.card) {
+          <tr>
+            <th scope="row">{{ stat.card }}</th>
+            <td>{{ stat.left }}</td>
+            <td>{{ stat.prob | number: '1.2-2' }}%</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

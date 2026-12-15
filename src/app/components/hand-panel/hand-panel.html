@@ -1,0 +1,54 @@
+<section class="panel" aria-labelledby="hand-title">
+  <div class="panel-heading panel-heading--compact">
+    <div>
+      <p class="eyebrow">Your cards</p>
+      <h2 id="hand-title">Hand</h2>
+    </div>
+    <span class="count-pill">{{ tracker.hand().length }} cards</span>
+  </div>
+
+  @if (tracker.hand().length === 0) {
+    <p class="empty-state">No cards in hand.</p>
+  } @else {
+    <div class="hand-list">
+      @for (card of tracker.hand(); track $index; let index = $index) {
+        <span
+          class="hand-card"
+          [class.special-card]="catalog.isSpecialCard(card)"
+          [class.special-card--bonus]="card.startsWith('+') || card === 'x2'"
+          [class.special-card--ice-blue]="card === 'freeze'"
+          [class.special-card--yellow]="card === 'flip three'"
+        >
+          {{ card }}
+          <button
+            type="button"
+            class="remove-card"
+            [attr.aria-label]="'Remove ' + card + ' from hand'"
+            (click)="tracker.removeFromHand(index)"
+          >
+            ×
+          </button>
+        </span>
+      }
+    </div>
+  }
+
+  <div class="hand-actions">
+    <button
+      type="button"
+      class="button button--secondary"
+      [disabled]="tracker.hand().length === 0"
+      (click)="tracker.clearHand()"
+    >
+      Clear hand
+    </button>
+    <button
+      type="button"
+      class="button button--primary"
+      [disabled]="tracker.hand().length === 0"
+      (click)="tracker.returnHandToDeck()"
+    >
+      Return cards
+    </button>
+  </div>
+</section>

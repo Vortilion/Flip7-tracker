@@ -1,0 +1,117 @@
+:host {
+  display: block;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.page-container {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+}
+
+.page-header,
+.brand,
+.toolbar {
+  display: flex;
+  align-items: center;
+}
+
+.page-header {
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.brand {
+  gap: 1rem;
+}
+
+.brand-mark {
+  display: grid;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, #2563eb, #5b52d6);
+  box-shadow: 0 10px 24px #3156ce38;
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+h1 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  letter-spacing: -0.045em;
+}
+
+.page-subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+.toolbar {
+  gap: 0.6rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.assistant-column {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.storage-notice {
+  margin: -0.75rem 0 1.25rem;
+  border: 1px solid #f2d18a;
+  border-radius: 0.7rem;
+  background: #fff9e9;
+  padding: 0.7rem 0.85rem;
+  color: #75530d;
+  font-size: 0.82rem;
+}
+
+@media (min-width: 930px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  deck-panel {
+    grid-column: span 5;
+  }
+
+  .assistant-column {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    padding: 1.25rem 0.8rem 2rem;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 1.25rem;
+  }
+
+  .brand-mark {
+    width: 2.8rem;
+    border-radius: 0.9rem;
+  }
+
+  .toolbar {
+    align-self: flex-end;
+  }
+}

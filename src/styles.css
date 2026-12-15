@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: #f5f7fb;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: #17233c;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid #88a6ff;
+  outline-offset: 2px;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: -0.025em;
+}
+
+.panel {
+  min-width: 0;
+  border: 1px solid #e6ebf2;
+  border-radius: 1.1rem;
+  background: #fff;
+  padding: 1.25rem;
+  box-shadow: 0 8px 28px #1c31500a;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.panel-heading--compact {
+  margin-bottom: 1rem;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 2.4rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.85rem;
+  color: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.button--secondary {
+  border-color: #dce3ed;
+  background: #fff;
+  color: #334155;
+}
+
+.button--secondary:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #bac6d6;
+}
+
+.button--primary {
+  background: #3156ce;
+  color: white;
+}
+
+.button--primary:hover:not(:disabled) {
+  background: #2446b4;
+}
+
+.count-pill {
+  border-radius: 99px;
+  background: #f1f4f9;
+  padding: 0.35rem 0.6rem;
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.empty-state {
+  margin: 0;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+  padding: 0.9rem;
+  color: #748197;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 1rem;
+  }
+}
+
+::selection {
+  background: #cdd9ff;
+}

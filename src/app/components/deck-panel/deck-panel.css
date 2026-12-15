@@ -1,0 +1,159 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.deck-panel-content {
+  padding: 1.4rem;
+}
+
+.deck-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.deck-total strong {
+  color: #17233c;
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.progress-track {
+  height: 0.45rem;
+  overflow: hidden;
+  margin-bottom: 1.15rem;
+  border-radius: 999px;
+  background: #e9edf5;
+}
+
+.progress-value {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3156ce, #6479ea);
+  transition: width 180ms ease;
+}
+
+.deck-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.card-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border: 1px solid #e8edf4;
+  border-radius: 0.85rem;
+  background: #fff;
+  padding: 0.55rem 0.6rem;
+  transition:
+    background 140ms ease,
+    opacity 140ms ease;
+}
+
+.card-row:hover {
+  background: #f8faff;
+}
+
+.card-row--empty {
+  opacity: 0.55;
+}
+
+.card-info,
+.card-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.card-info {
+  flex-shrink: 0;
+}
+
+.card-badge {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.55rem;
+  background: #e9edf4;
+  padding: 0 0.55rem;
+  color: #243248;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.cards-left {
+  color: #728096;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.button--small {
+  min-height: 2rem;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.72rem;
+}
+
+.button-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.special-card {
+  background: #ef7373;
+  color: white;
+}
+
+.special-card--bonus {
+  background: #fbbf24;
+  color: #422006;
+}
+
+.special-card--ice-blue {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.special-card--yellow {
+  background: #fef08a;
+  color: #713f12;
+}
+
+@media (min-width: 738px) {
+  .deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1214px) {
+  .action-button-label {
+    display: none;
+  }
+
+  .button--small {
+    width: 2rem;
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .deck-panel-content {
+    padding: 1rem;
+  }
+
+  .card-row {
+    padding: 0.45rem;
+  }
+
+  .card-actions {
+    gap: 0.3rem;
+  }
+}

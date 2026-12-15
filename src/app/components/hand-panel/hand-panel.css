@@ -1,0 +1,68 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.hand-list {
+  display: flex;
+  min-height: 2.4rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hand-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 0.55rem;
+  background: #e9edf4;
+  padding: 0.4rem 0.45rem 0.4rem 0.65rem;
+  color: #243248;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.special-card {
+  background: #ef7373;
+  color: white;
+}
+
+.special-card--bonus {
+  background: #fbbf24;
+  color: #422006;
+}
+
+.special-card--ice-blue {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.special-card--yellow {
+  background: #fef08a;
+  color: #713f12;
+}
+
+.remove-card {
+  display: grid;
+  flex: 0 0 1.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffffa8;
+  color: inherit;
+  font-size: 1rem;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.hand-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
